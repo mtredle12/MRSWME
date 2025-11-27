@@ -1,0 +1,4 @@
+NOTE: Code resembles 1D_NWB code in folder
+/Users/michaelredle/Documents/Research/My_Papers/SWMHD_WB_1_2022/Code/1D/1D_NWB
+
+
