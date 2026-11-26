@@ -18,9 +18,9 @@ code_type = main_fdr + "./";
 
 % Example to plot
 %run_ex = "Low_R_wB";
-run_ex = "Mid_R_wB";
+%run_ex = "Mid_R_wB";
 %run_ex = "Smooth_Bump";
-%run_ex = "Smooth_Bump_wB";
+run_ex = "Smooth_Bump_wB";
 %run_ex = "RP_noB";
 %run_ex = "RP_wB";
 %run_ex = "Smooth_Bump_wzf";

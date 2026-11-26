@@ -200,8 +200,8 @@ subroutine reconstruction()
 !
          ccn(i,j) = (U(1,i,j)*cc(i,j) + 0.5_dp*sigy)/Un(1,i,j)
          ccs(i,j) = (U(1,i,j)*cc(i,j) - 0.5_dp*sigy)/Us(1,i,j)
-         ccu(i,j) = (U(1,i,j)*cc(i,j) - 0.5_dp*dy*msig(i,j)*Dm(1,i,j))/Un(1,i,j)
-         ccd(i,j) = (U(1,i,j)*cc(i,j) + 0.5_dp*dy*msig(i,j)*Dm(1,i,j))/Us(1,i,j)
+         ccu(i,j) = (U(1,i,j)*cc(i,j) - 0.5_dp*dz*msig(i,j)*Dm(1,i,j))/Uu(1,i,j)
+         ccd(i,j) = (U(1,i,j)*cc(i,j) + 0.5_dp*dz*msig(i,j)*Dm(1,i,j))/Ud(1,i,j)
 !
 !         ccu(i,j) = (U(1,i,j)*cc(i,j) + 0.5_dp*sigz*msig(i,j))/Uu(1,i,j)
 !         ccd(i,j) = (U(1,i,j)*cc(i,j) - 0.5_dp*sigz*msig(i,j))/Ud(1,i,j)

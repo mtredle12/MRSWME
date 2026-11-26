@@ -469,7 +469,7 @@ subroutine wc_update2()
             hv_y = (Gy(1,i,k)-Gy(1,i-1,k) )/dy
             wwu(i,j) = wwu(i,j) &
                      -dz*( hv_y - hvavg_y(i)&
-                     )/(0.5_dp*(Uu(1,i,j)+Ud(1,i+1,j)))
+                     )/(0.5_dp*(Uu(1,i,j)+Ud(1,i,j+1)))
          enddo
          wwd(i,j+1) = wwu(i,j)
       enddo

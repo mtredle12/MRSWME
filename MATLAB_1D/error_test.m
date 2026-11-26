@@ -40,7 +40,7 @@ tic
 
 global n m nmo
 
-n = 1000; % Number of cells in y
+n = 200; % Number of cells in y
 m = 100; % number of cells in zeta
 nmo_max = 3; % number of moments you want to compare: 0 to nmo_max
 
@@ -52,21 +52,21 @@ code_type = main_fdr + "./";
 
 % Example to plot
 %run_ex = "Low_R_wB";
-run_ex = "Mid_R_wB";
+%run_ex = "Mid_R_wB";
 %run_ex = "Smooth_Bump";
 %run_ex = "Smooth_Bump_wB";
 %run_ex = "RP_noB";
 %run_ex = "RP_wB";
 %run_ex = "Smooth_Bump_wzf";
 %run_ex = "Smooth_Bump_wzf_wB";
-%run_ex = "Error_Test_Linear";
+run_ex = "Error_Test_Linear";
 %run_ex = "Error_Test_Quadratic";
 
 %run_ref = "Smooth_Bump_wB";
 run_ref = run_ex;
 
 % Timeslice folder
-tfdr = "/t10/"; 
+tfdr = "/t2/"; 
 
 % Figure Options 
 save_fig = 0; %Set to 1 to save figures

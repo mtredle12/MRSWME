@@ -17,14 +17,14 @@ end module common_data
 
 !include "ICs/low_r_wb_ic.f95"
 !include "ICs/mid_r_wb_ic.f95"
-include "ICs/smooth_bump_ic.f95"
+!include "ICs/smooth_bump_ic.f95"
 !include "ICs/smooth_bump_ic_wB.f95"
 !include "ICs/RP_nob_ic.f95"
 !include "ICs/RP_wb_ic.f95" 
 !include "ICs/smooth_bump_wzf_ic.f95"
 !include "ICs/smooth_bump_wzf_wb_ic.f95"
 
-!include "ICs/error_test_linear_ic.f95"
+include "ICs/error_test_linear_ic.f95"
 !include "ICs/error_test_quadratic_ic.f95"
 
 include "BCs/bc_cases.f95"

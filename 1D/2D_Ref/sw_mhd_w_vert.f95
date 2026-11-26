@@ -17,10 +17,10 @@ module common_data
 end module common_data
 
 !include "ICs/low_r_wb_ic.f95"
-include "ICs/mid_r_wb_ic.f95"
+!include "ICs/mid_r_wb_ic.f95"
 !include "ICs/smooth_bump_ic.f95" 
 !include "ICs/smooth_bump_wzf_wb_ic.f95" 
-!include "ICs/smooth_bump_ic_wB.f95"  
+include "ICs/smooth_bump_ic_wB.f95"  
 
 include "BCs/bc_cases.f95"
 

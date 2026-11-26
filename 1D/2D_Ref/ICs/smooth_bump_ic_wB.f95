@@ -15,7 +15,7 @@
    theta = 1.3_dp    ! Used in generalized minmod limiter
    CFL = 0.45_dp
 
-   nmo = 3
+   nmo = 1
    print*, "Number of Moments:", nmo  
 
    ! Domain................................................

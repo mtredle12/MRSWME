@@ -8,8 +8,8 @@ tic
 
 global n nmo
 
-n = 1000;
-nmo = 0;
+n = 200;
+nmo = 1;
 
 main_fdr = "../1D/";
 
@@ -18,16 +18,16 @@ code_type = main_fdr + "./";
 
 % Example to plot
 %run_ex = "Low_R_wB";
-run_ex = "Mid_R_wB";
+%run_ex = "Mid_R_wB";
 %run_ex = "Smooth_Bump";
-%run_ex = "Smooth_Bump_wB";
+run_ex = "Smooth_Bump_wB";
 %run_ex = "RP_noB";
 %run_ex = "RP_wB";
 %run_ex = "Smooth_Bump_wzf";
 %run_ex = "Smooth_Bump_wzf_wB";
 
 % Timeslice folder
-tfdr = "/t10/";
+tfdr = "/t2/";
 endflag = 0; % set to 1 to only show final time
 
 % Figure Options 
