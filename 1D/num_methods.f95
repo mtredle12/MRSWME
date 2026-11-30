@@ -5,7 +5,7 @@
 ! Advances simulation in time  with SSP RK3
 subroutine evolve(t,dt)
    use common_data
-   integer :: i, vi
+   integer :: i, vi, im_true
    real(kind=dp) :: t, dt, maxlam
    real(kind=dp), dimension(ntot, 0:n+1) :: S, pccu_val
 
@@ -13,6 +13,8 @@ subroutine evolve(t,dt)
    ! needed for SSP RK3
    Uold(:,:)  = U(:,:)
    Dm_old(:,:) = Dm(:,:)
+
+   im_true = 0
 
 ! 
 ! Stage 1 -------------------------------------------------------------
@@ -22,6 +24,8 @@ subroutine evolve(t,dt)
 
    ! Wavespeeds
    call wavespeed(maxlam)
+   if (c_cellcount > 0) im_true = 1
+   maxc_cellcount = max(maxc_cellcount, c_cellcount)
 
    ! CFL
    dt = dy*CFL/maxlam
@@ -56,6 +60,8 @@ subroutine evolve(t,dt)
 !
    call reconstruction()
    call wavespeed(maxlam)
+   if (c_cellcount > 0) im_true = 1
+   maxc_cellcount = max(maxc_cellcount, c_cellcount)
    call flux_calc()
    call noncons(pccu_val)
    call source(S)
@@ -80,6 +86,8 @@ subroutine evolve(t,dt)
 !
    call reconstruction()
    call wavespeed(maxlam)
+   if (c_cellcount > 0) im_true = 1
+   maxc_cellcount = max(maxc_cellcount, c_cellcount)
    call flux_calc()
    call noncons(pccu_val)
    call source(S)
@@ -99,6 +107,8 @@ subroutine evolve(t,dt)
    call ghost(1,Dm)
 
 100 CONTINUE
+
+   if (im_true == 1) t_imcount = t_imcount+1
 
 end subroutine evolve
 

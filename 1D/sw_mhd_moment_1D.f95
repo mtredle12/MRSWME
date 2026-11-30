@@ -1,8 +1,8 @@
 module common_data
    implicit none
    integer, parameter :: dp = selected_real_kind(p=15)
-   integer :: n, BCcase, nmo, tind, ntot
-   real(kind=dp) :: CFL, dy, g, Omega, fbeta, zmax, fmax
+   integer :: n, BCcase, nmo, tind, ntot, maxc_cellcount, c_cellcount, t_imcount
+   real(kind=dp) :: CFL, dy, g, Omega, fbeta, zmax, fmax, maxrelcplx
    real(kind=dp) :: pi=4.0_dp*datan(1.0_dp), Tf, theta, y0, yN
    real(kind=dp), allocatable, dimension(:) :: f, z, zn, zs, TfVec
    real(kind=dp), allocatable, dimension(:) :: ap, am, PHIof1
@@ -40,7 +40,7 @@ program sw_mhd_moment_run
 ! 
 ! Variable Type -------------------------------------------------------
 !
-   integer :: i
+   integer :: i, tcount
    real(kind=dp) :: dt, t, start, finish, sl, sr, sm, sigy
    real(kind=dp), allocatable, dimension(:) :: y
    character(len=50) :: fid, fidt, fidtmp, file_name
@@ -126,6 +126,9 @@ program sw_mhd_moment_run
    U(:,:) = 0.0_dp
    Dm(:,:) = 0.0_dp
 
+   maxrelcplx = 0._dp
+   t_imcount = 0
+
    call IC_U(y)
    call IC_Dm()
 
@@ -171,9 +174,11 @@ program sw_mhd_moment_run
 
 
    ! Time evolution loop...................................
+   tcount = 0
    dt = 0._dp
    print*, "t = ", t
    do while (t < maxval(TfVec))
+      tcount = tcount+1
       ! Evolve in time
       call evolve(t,dt)
 
@@ -218,6 +223,10 @@ program sw_mhd_moment_run
    call cpu_time(finish)
    print*, "Run time = ", finish-start
    print*, "n:", n, "   nmo:", nmo
+   print*, "Max number of cells having complex e-values:  ", maxc_cellcount
+   print*, "Max relative complex part in full simulation: ", maxrelcplx
+   print*, "Number of time steps complex e-values exist:  ", t_imcount
+   print*, "Total number of time steps:                   ", tcount
 
 end program sw_mhd_moment_run
 

@@ -18,7 +18,7 @@
 subroutine wavespeed(maxlam)
    use common_data
    integer :: i, vi, info, j
-   real(kind=dp) :: maxlam, a1p, a1m, a2p, a2m
+   real(kind=dp) :: maxlam, a1p, a1m, a2p, a2m, tmpc
    real(kind=dp), dimension(ntot) :: ere, eim
    real(kind=dp), dimension(4*ntot) :: work
    real(kind=dp), dimension(ntot,ntot) :: Jac, evl, evr
@@ -27,7 +27,10 @@ subroutine wavespeed(maxlam)
    am(:) = 0._dp
    ap(:) = 0._dp
 
+   c_cellcount = 0
+
    do i = 0,n
+      tmpc = 0._dp
       ! Form Jacobian matrix - North
       call jacmat(Un(:,i), Jac)
       
@@ -39,7 +42,11 @@ subroutine wavespeed(maxlam)
       ! Uncomment all 3 lines for 10^-8 tolerance on complex values
       if ( maxval(eim) > 1.d-15 ) then
          print*,"complex eigenvalues of Jacobian at i = ", i
-         print*, "max complex part:", maxval(abs(eim))
+         do vi = 1,ntot
+            tmpc = dmax1(tmpc,abs(eim(vi)/ere(vi)))
+            maxrelcplx = dmax1(maxrelcplx,tmpc)
+         enddo
+         print*, "max rel. complex part:", tmpc
          !if ( maxval(eim) > 1.d-8 ) then
          !   stop
          !endif
@@ -57,12 +64,19 @@ subroutine wavespeed(maxlam)
                  evl, ntot, evr, ntot,work,size(work),info)
       ! Check for complex values - see north
       if ( maxval(eim) > 1.d-15 ) then
+         tmpc = 0._dp
          print*,"complex eigenvalues of Jacobian at i = ", i
-         print*, "max complex part:", maxval(abs(eim)) 
+         do vi = 1,ntot
+            tmpc = dmax1(tmpc,abs(eim(vi)/ere(vi)))
+            maxrelcplx = dmax1(maxrelcplx,tmpc)
+         enddo
+         print*, "max rel. complex part:", tmpc
          !if ( maxval(eim) > 1.d-8 ) then
          !   stop
          !endif
       endif
+
+      if (tmpc > 0._dp) c_cellcount = c_cellcount+1
       
       ! Collect for wavespeeds
       a2p = maxval(ere)
